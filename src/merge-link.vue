@@ -120,8 +120,17 @@ export default {
     },
     loadScript(src) {
       return new Promise(function (resolve, reject) {
-        if (document.querySelector('script[src="' + src + '"]')) {
-          resolve();
+        const existing = document.querySelector('script[src="' + src + '"]');
+        if (existing) {
+          // The tag may still be loading (e.g. another MergeLink mounted first),
+          // so only resolve right away once the script has defined window.MergeLink.
+          if (window.MergeLink) {
+            resolve();
+          } else {
+            existing.addEventListener("load", resolve);
+            existing.addEventListener("error", reject);
+            existing.addEventListener("abort", reject);
+          }
           return;
         }
         const el = document.createElement("script");
