@@ -39,6 +39,14 @@
     "rollup-plugin-vue": "^6.0.0",
     "vue": "^3.0.0"
   },
+  "resolutions": {
+    "**/rollup-plugin-terser/serialize-javascript": "7.1.6",
+    "**/copy-webpack-plugin/serialize-javascript": "7.1.6",
+    "**/css-minimizer-webpack-plugin/serialize-javascript": "7.1.6",
+    "**/terser-webpack-plugin/serialize-javascript": "7.1.6",
+    "**/sockjs/uuid": "11.1.1",
+    "**/sockjs/websocket-driver": "0.8.3"
+  },
   "peerDependencies": {
     "vue": "^3.0.0"
   },
